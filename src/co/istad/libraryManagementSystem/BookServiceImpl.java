@@ -13,8 +13,8 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public void addBook(String title, String author, String genre, LocalDate publishDate, int totalCopies) {
-        Book newBook = new Book(title, author, genre, publishDate, totalCopies);
+    public void addBook(String title, String author, String genre, LocalDate publishDate, int totalBooks) {
+        Book newBook = new Book(title, author, genre, publishDate, totalBooks);
         bookDatabase.addBook(newBook);
     }
 
@@ -61,8 +61,8 @@ public class BookServiceImpl implements BookService {
             if (newData.getPublishDate() != null) book.setPublishDate(newData.getPublishDate());
 
             // Total
-            if (newData.getTotalCopies() != book.getTotalCopies()) {
-                book.setTotalCopies(newData.getTotalCopies());
+            if (newData.getTotalBooks() != book.getTotalBooks()) {
+                book.setTotalBooks(newData.getTotalBooks());
             }
             return true;
         }

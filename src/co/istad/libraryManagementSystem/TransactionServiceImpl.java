@@ -39,19 +39,19 @@ public class TransactionServiceImpl implements TransactionService {
         }
 
         // 3. Calculate Availability
-        int totalCopies = book.getTotalCopies();
+        int totalBooks = book.getTotalBooks();
         int borrowedCount = getBorrowedCount(bookTitle);
-        int availableCopies = totalCopies - borrowedCount;
+        int availableBooks = totalBooks - borrowedCount;
 
-        if (availableCopies > 0) {
+        if (availableBooks > 0) {
             // 4. Create a new record
             BorrowingRecord record = new BorrowingRecord(memberId, bookTitle, expectedReturnDate);
             transactionDatabase.addRecord(record);
             DisplayUtil.showSuccessMsg(String.format("Book '%s' borrowed successfully | Expected Return: %s | Book remaining: %d",
-                    bookTitle, expectedReturnDate.toString(), availableCopies - 1));
+                    bookTitle, expectedReturnDate.toString(), availableBooks - 1));
             return true;
         } else {
-            DisplayUtil.showFailureMsg(String.format("All %d books of '%s' are currently borrowed.", totalCopies, bookTitle));
+            DisplayUtil.showFailureMsg(String.format("All %d books of '%s' are currently borrowed.", totalBooks, bookTitle));
             return false;
         }
     }
@@ -79,12 +79,12 @@ public class TransactionServiceImpl implements TransactionService {
         Book book = bookService.findBookByTitle(bookTitle);
 
         int borrowedAfterReturn = getBorrowedCount(bookTitle);
-        int availableCopies = (book != null)
-                ? book.getTotalCopies() - borrowedAfterReturn
+        int availableBooks = (book != null)
+                ? book.getTotalBooks() - borrowedAfterReturn
                 : -1;
 
         DisplayUtil.showSuccessMsg(String.format("Book '%s' returned successfully by Member ID %d | Book available: %d",
-                bookTitle, memberId, availableCopies));
+                bookTitle, memberId, availableBooks));
         return true;
     }
 

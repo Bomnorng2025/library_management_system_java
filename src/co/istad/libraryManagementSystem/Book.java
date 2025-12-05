@@ -7,16 +7,16 @@ public class Book {
     private String author;
     private String genre;
     private LocalDate publishDate;
-    private int totalCopies;
+    private int totalBooks;
 
     public Book() {}
 
-    public Book(String title, String author, String genre, LocalDate publishDate, int totalCopies) {
+    public Book(String title, String author, String genre, LocalDate publishDate, int totalBooks) {
         this.title = title;
         this.author = author;
         this.genre = genre;
         this.publishDate = publishDate;
-        this.totalCopies = totalCopies;
+        this.totalBooks = totalBooks;
     }
 
     // Getters and setters
@@ -28,6 +28,6 @@ public class Book {
     public void setGenre(String genre) { this.genre = genre; }
     public LocalDate getPublishDate() { return publishDate; }
     public void setPublishDate(LocalDate publishDate) { this.publishDate = publishDate; }
-    public int getTotalCopies() { return totalCopies; }
-    public void setTotalCopies(int totalCopies) { this.totalCopies = totalCopies; }
+    public int getTotalBooks() { return totalBooks; }
+    public void setTotalBooks(int totalBooks) { this.totalBooks = totalBooks; }
 }

@@ -70,10 +70,10 @@ public class LibraryApp {
                                 int year = InputUtil.getInteger("Enter Publish Year (YYYY): ");
                                 int month = InputUtil.getInteger("Enter Publish Month (MM): ");
                                 int day = InputUtil.getInteger("Enter Publish Day (DD): ");
-                                int totalCopies = InputUtil.getInteger("Enter Total Number of book: ");
+                                int totalBooks = InputUtil.getInteger("Enter Total Number of book: ");
 
                                 LocalDate publishDate = LocalDate.of(year, month, day);
-                                bookService.addBook(title, author, genre, publishDate, totalCopies);
+                                bookService.addBook(title, author, genre, publishDate, totalBooks);
                                 DisplayUtil.showSuccessMsg("Book added");
                             }
                             case 4 -> { // Update book by Title (Optional Input)
@@ -87,7 +87,7 @@ public class LibraryApp {
                                     String newTitle = InputUtil.getOptionalText("Enter new Title", existingBook.getTitle());
                                     String newAuthor = InputUtil.getOptionalText("Enter new Author", existingBook.getAuthor());
                                     String newGenre = InputUtil.getOptionalText("Enter new Genre", existingBook.getGenre());
-                                    Integer newTotalCopies = InputUtil.getOptionalInteger("Enter new Total Number of book", existingBook.getTotalCopies());
+                                    Integer newTotalBooks = InputUtil.getOptionalInteger("Enter new Total Number of book", existingBook.getTotalBooks());
 
                                     LocalDate newPublishDate = existingBook.getPublishDate();
 
@@ -104,7 +104,7 @@ public class LibraryApp {
                                             newAuthor != null ? newAuthor : existingBook.getAuthor(),
                                             newGenre != null ? newGenre : existingBook.getGenre(),
                                             newPublishDate,
-                                            newTotalCopies != null ? newTotalCopies : existingBook.getTotalCopies()
+                                            newTotalBooks != null ? newTotalBooks : existingBook.getTotalBooks()
                                     );
 
                                     if (bookService.updateBook(oldTitle, newBookData)) {

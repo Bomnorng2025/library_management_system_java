@@ -115,16 +115,16 @@ public class DisplayUtil {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
         for (Book book : books) {
-            int borrowedCopies = transactionService.getBorrowedCount(book.getTitle());
-            int availableCopies = book.getTotalCopies() - borrowedCopies;
+            int borrowedBooks = transactionService.getBorrowedCount(book.getTitle());
+            int availableBooks = book.getTotalBooks() - borrowedBooks;
 
             t.addCell(book.getTitle());
             t.addCell(book.getAuthor());
             t.addCell(book.getGenre());
             t.addCell(book.getPublishDate().format(formatter));
-            t.addCell(String.valueOf(book.getTotalCopies()));
-            t.addCell(String.valueOf(borrowedCopies));
-            t.addCell(String.valueOf(availableCopies));
+            t.addCell(String.valueOf(book.getTotalBooks()));
+            t.addCell(String.valueOf(borrowedBooks));
+            t.addCell(String.valueOf(availableBooks));
         }
         System.out.println(t.render());
     }
